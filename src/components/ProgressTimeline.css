@@ -1,0 +1,226 @@
+/* Progress Timeline Section */
+.progress-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 180px 0 200px;
+}
+
+.progress-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  gap: 6%;
+  z-index: 10;
+  position: relative;
+}
+
+/* Left Column */
+.progress-left {
+  width: 46%;
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-headline {
+  font-family: var(--font-display);
+  font-size: 4.25rem;
+  line-height: 1.06;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  letter-spacing: 0;
+  display: flex;
+  flex-direction: column;
+  max-width: 600px;
+  text-wrap: balance;
+}
+
+.progress-headline .headline-line {
+  display: block;
+}
+
+.progress-desc {
+  font-size: 1.08rem;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+
+/* Milestone List */
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.milestone-item {
+  display: grid;
+  grid-template-columns: 110px 100px 1fr;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.milestone-item:first-child {
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.milestone-week {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.milestone-result {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--accent-terracotta);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.milestone-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.progress-disclaimer {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+  display: inline-block;
+}
+
+/* Right Column — Chart */
+.progress-right {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.chart-card {
+  width: 100%;
+  max-width: 560px;
+  background: #fff;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.07);
+  padding: 36px 32px 28px;
+  transition: box-shadow 0.55s var(--ease-out);
+}
+
+.chart-card:hover {
+  box-shadow: 0 40px 88px rgba(216, 164, 147, 0.14);
+}
+
+.chart-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-dark);
+}
+
+.chart-subtitle {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.progress-chart {
+  width: 100%;
+  height: auto;
+}
+
+.chart-label {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  fill: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.chart-axis-label {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Decorative Icon */
+.progress-trend-icon {
+  top: 18%;
+  right: 12%;
+  color: rgba(198, 168, 124, 0.5);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .progress-content {
+    flex-direction: column;
+    gap: 5rem;
+  }
+  .progress-left,
+  .progress-right {
+    width: 100%;
+  }
+  .progress-left {
+    align-items: center;
+    text-align: center;
+  }
+  .progress-headline {
+    align-items: center;
+    font-size: 3.1rem;
+    line-height: 1.08;
+  }
+  .progress-desc {
+    max-width: 560px;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+  .progress-section {
+    min-height: auto;
+    padding-top: 180px;
+    padding-bottom: 180px;
+  }
+  .milestone-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    text-align: center;
+    padding: 16px 0;
+  }
+  .milestone-result {
+    font-size: 1.3rem;
+  }
+  .progress-trend-icon {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .progress-headline {
+    font-size: 2.65rem;
+  }
+  .chart-card {
+    padding: 24px 20px 20px;
+    border-radius: 22px;
+  }
+}
